@@ -10,7 +10,7 @@ def test_subtotal():
 
 @pytest.mark.parametrize("quantity", [0, -1])
 def test_subtotal_rejects_quantity_below_one(quantity):
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="数量は 1 以上"):
         subtotal([Item("みかん", 80, quantity)])
 
 
