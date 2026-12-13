@@ -17,7 +17,7 @@ def subtotal(items: list[Item]) -> int:
 
 def apply_discount(price: int, percent: int) -> int:
     """price から percent（0〜100）% 割り引いた金額（円）を返す。"""
-    return int(price * (1 - percent))
+    return price * (100 - percent) // 100
 
 
 def with_tax(price: int, rate: float = 0.10) -> int:
