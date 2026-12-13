@@ -1,0 +1,31 @@
+name: Strands Factory
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+permissions:
+  id-token: write
+jobs:
+  first-response:
+    # yuu551 が立てた Issue だけを対象にする
+    if: github.event_name == 'issues' && github.event.issue.user.login == 'yuu551'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: strands-agents/devtools/strands-factory/action@49a05764a8d3e55c4bb29694b454e8b0091f35aa
+        with:
+          url: https://ndpn6k2ne8.execute-api.us-west-2.amazonaws.com
+          prompt: |
+            Use the first-response skill on this issue. Post your reply as one comment on the issue, in Japanese.
+  review:
+    # yuu551 が PR に「/review」とコメントしたときだけ動かす
+    if: >-
+      github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+      github.event.comment.user.login == 'yuu551' && startsWith(github.event.comment.body, '/review')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: strands-agents/devtools/strands-factory/action@49a05764a8d3e55c4bb29694b454e8b0091f35aa
+        with:
+          url: https://ndpn6k2ne8.execute-api.us-west-2.amazonaws.com
+          prompt: |
+            Use the code-review skill on this pull request with the reviewer pass only. Do not run the api-bar-raiser or adversarial-tester passes. Post one review, in Japanese.
