@@ -29,3 +29,15 @@ jobs:
           url: https://ndpn6k2ne8.execute-api.us-west-2.amazonaws.com
           prompt: |
             Use the code-review skill on this pull request with the reviewer pass only. Do not run the api-bar-raiser or adversarial-tester passes. Post one review, in Japanese.
+  implement:
+    # yuu551 が Issue に「/implement」とコメントしたときだけ動かす
+    if: >-
+      github.event_name == 'issue_comment' && !github.event.issue.pull_request &&
+      github.event.comment.user.login == 'yuu551' && startsWith(github.event.comment.body, '/implement')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: strands-agents/devtools/strands-factory/action@49a05764a8d3e55c4bb29694b454e8b0091f35aa
+        with:
+          url: https://ndpn6k2ne8.execute-api.us-west-2.amazonaws.com
+          prompt: |
+            Use the implement skill on this issue. Push a branch to this repository and open a pull request that fixes it. Do not run the api-bar-raiser or adversarial-tester passes. Write the pull request description in Japanese.
