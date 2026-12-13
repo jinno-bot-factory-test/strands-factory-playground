@@ -11,7 +11,10 @@ class Item:
 
 
 def subtotal(items: list[Item]) -> int:
-    """税抜きの小計（円）を返す。"""
+    """税抜きの小計（円）を返す。数量が 1 未満の商品は ValueError。"""
+    for item in items:
+        if item.quantity < 1:
+            raise ValueError(f"数量は 1 以上にしてください: {item.name}")
     return sum(item.unit_price * item.quantity for item in items)
 
 

@@ -1,9 +1,17 @@
+import pytest
+
 from playground.pricing import Item, apply_discount, subtotal, with_tax
 
 
 def test_subtotal():
     items = [Item("りんご", 150, 2), Item("みかん", 80, 3)]
     assert subtotal(items) == 540
+
+
+@pytest.mark.parametrize("quantity", [0, -1])
+def test_subtotal_rejects_quantity_below_one(quantity):
+    with pytest.raises(ValueError):
+        subtotal([Item("みかん", 80, quantity)])
 
 
 def test_apply_discount_zero():
