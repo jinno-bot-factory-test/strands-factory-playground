@@ -12,3 +12,7 @@ def test_apply_discount_zero():
 
 def test_with_tax():
     assert with_tax(1000) == 1100
+
+
+def test_apply_discount():
+    assert apply_discount(2000, 0) == 2000
